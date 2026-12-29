@@ -15,7 +15,7 @@ async def main(script, out):
         if os.path.exists(p) and os.path.getsize(p) > 0: continue
         for attempt in range(4):
             try:
-                await edge_tts.Communicate(s["vo"], cfg["voice"], rate=cfg.get("rate", "+0%"),
+                await edge_tts.Communicate(s["vo"], s.get("voice", cfg["voice"]), rate=s.get("rate", cfg.get("rate", "+0%")),
                                            proxy=os.environ.get("HTTPS_PROXY")).save(p)
                 break
             except Exception as e:

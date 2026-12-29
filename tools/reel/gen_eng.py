@@ -1,0 +1,109 @@
+"""Generate reel_eng01 (English writing paragraphs, grade 9 / ثالث متوسط). Usage: python3 gen_eng.py"""
+import json, re
+from gen import A, SQUARES, AR
+
+EN = {"voice": "en-US-GuyNeural", "rate": "-8%"}
+UNITS = [
+    ("٢", "My Life Story", "قصة حياتي", "الوحدةُ الثانية: قصةُ حياتي.",
+     [("My name is Ahmed.", "اسمي أحمد."),
+      ("I <b>was born</b> in Jeddah in 2011.", "وُلدتُ في جدة عام ٢٠١١."),
+      ("I <b>grew up</b> in a big family.", "نشأتُ في عائلة كبيرة."),
+      ("I <b>started</b> school at the age of six.", "بدأتُ الدراسة في سن السادسة."),
+      ("In the future, I want to be an engineer.", "في المستقبل، أريد أن أصبح مهندسًا.")],
+     "نتكلمُ عن الماضي، فالأفعالُ في الماضي.", "أفعال الماضي", ["was born", "grew up", "started"]),
+    ("٣", "My Last Trip", "رحلتي الأخيرة", "الوحدةُ الثالثة: رحلتي الأخيرة.",
+     [("Last summer, I <b>traveled</b> to Abha with my family.", "في الصيف الماضي سافرتُ إلى أبها مع عائلتي."),
+      ("We <b>went</b> there by plane.", "ذهبنا إلى هناك بالطائرة."),
+      ("The weather <b>was</b> cool and rainy.", "كان الجو باردًا وممطرًا."),
+      ("We <b>visited</b> the mountains and <b>took</b> many photos.", "زرنا الجبال والتقطنا صورًا كثيرة."),
+      ("It was a wonderful trip.", "كانت رحلة رائعة.")],
+     "الرحلةُ انتهت، فكلُّ الأفعالِ في الماضي.", "الرحلة انتهت = ماضٍ", ["traveled", "went", "visited", "took"]),
+    ("٥", "My Favorite Possession", "أغلى ما أملك", "الوحدةُ الخامسة: أغلى ما أملك.",
+     [("My favorite possession is my watch.", "أغلى ما أملك هو ساعتي."),
+      ("My father gave it to me last year.", "أهداني إياها أبي العام الماضي."),
+      ("I <b>have had</b> it <b>for</b> one year.", "أملكها منذ سنة."),
+      ("I wear it every day.", "ألبسها كل يوم."),
+      ("It is very special to me.", "إنها غالية جدًّا عندي.")],
+     "لاحظِ المضارعَ التامَّ مع المدة.", "المضارع التام + المدة", ["have had", "for one year"]),
+    ("٦", "Where I Live", "أين أعيش", "الوحدةُ السادسة: أين أعيش.",
+     [("I live in Riyadh, the capital of Saudi Arabia.", "أعيش في الرياض، عاصمة المملكة العربية السعودية."),
+      ("It <b>is</b> a big and modern city.", "هي مدينة كبيرة وحديثة."),
+      ("<b>There are</b> many malls, parks, and restaurants.", "فيها كثير من الأسواق والحدائق والمطاعم."),
+      ("The people <b>are</b> friendly and helpful.", "أهلها ودودون ومتعاونون."),
+      ("I am proud of my city.", "أنا فخور بمدينتي.")],
+     "للوصفِ نستخدمُ المضارعَ البسيط.", "الوصف = مضارع بسيط", ["It is", "There are", "are"]),
+]
+strip = lambda s: re.sub(r'<[^>]+>', '', s)
+
+beats = [{"id": "h1", "vo": "اختبارُ الإنجليزي قريب، والتعبيرُ عليه درجات! هذه أربعُ فقراتٍ جاهزة، مع الترجمة.", "gap": 0.45},
+         {"id": "r1", "vo": "قبلَ أن نبدأ، ثلاثُ قواعدَ تضمنُ لك الدرجة: ابدأْ كلَّ جملةٍ بحرفٍ كبير. اختمْها بنقطة. واكتبْ عنوانًا للفقرة.", "gap": 0.5}]
+scenes = []
+for i, (num, title, ar, vo, lines, tipvo, tip, chips) in enumerate(UNITS):
+    u = f"u{i + 1}"
+    beats.append({"id": u + "t", "vo": vo, "gap": 0.15})
+    for k, (en, _) in enumerate(lines):
+        beats.append({"id": f"{u}s{k + 1}", "vo": strip(en), "gap": 0.35, **EN})
+    beats.append({"id": u + "k", "vo": tipvo, "gap": 0.7, "sfx": "ding"})
+    nxt = f"u{i + 2}t" if i + 1 < len(UNITS) else "o1"
+    ln = ''.join(f'<div class="ln"{A(on=f"{u}s{k + 1}:read")}><div class="en">{en}</div><div class="ar">{a}</div></div>'
+                 for k, (en, a) in enumerate(lines))
+    ch = ''.join(f'<span>{c}</span>' for c in chips)
+    scenes.append(f'''
+  <section class="scene tall" data-in="{u}t" data-out="{nxt}" data-anim="fade">
+    <div class="qchip" data-in="{u}t" data-anim="pop">الوحدة {num}<small>{ar}</small></div>
+    <div class="etitle" data-in="{u}t+0.2" data-anim="pop">{title}</div>
+    <div class="card para" data-in="{u}t+0.4">{ln}</div>
+    <div class="guide" data-in="{u}k"><svg><use href="#star"/></svg><div class="slot"><div class="bubble" data-in="{u}k" data-anim="pop" style="font-size:44px">{tip}<div class="chips">{ch}</div></div></div></div>
+  </section>''')
+beats += [{"id": "o1", "vo": "احفظِ الفقرات، وغيّرِ الاسمَ والمدينةَ لتصيرَ فقرتَك أنت.", "sfx": "tada", "gap": 0.4},
+          {"id": "o2", "vo": "شاركِ الفيديو مع زملائِك. بالتوفيق!", "gap": 1.0}]
+open('reel_eng01.json', 'w', encoding='utf-8').write(
+    '{\n  "voice": "ar-SA-HamedNeural",\n  "rate": "+18%",\n  "gap": 0.22,\n  "scenes": [\n'
+    + ',\n'.join('    ' + json.dumps(b, ensure_ascii=False) for b in beats) + '\n  ]\n}\n')
+
+symbols = re.search(r'<svg width="0".*?</svg>', open('reel01.html', encoding='utf-8').read(), re.S).group(0)
+rule = lambda n, t, ex, tm: f'<div class="card rulec"{A(tm, anim="pop")}><i>{n}</i><div>{t}<small>{ex}</small></div></div>'
+open('reel_eng01.html', 'w', encoding='utf-8').write(f'''<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تعابير الإنجليزي — ثالث متوسط</title>
+<link rel="stylesheet" href="reel.css">
+</head>
+<body>
+<!-- generated by gen_eng.py — edit that, not this file -->
+{symbols}
+<div id="stage">
+  <div class="pinkbg" data-out="r1" data-anim="fade">{SQUARES}</div>
+  <div class="pinkbg" data-in="o1" data-anim="fade">{SQUARES}</div>
+  <img id="logo" src="assets/logo.png" alt="منهجي">
+  <div id="series"><span>تعابير الإنجليزي · ثالث متوسط</span></div>
+
+  <section class="scene mid white" data-out="r1" data-anim="fade" style="gap:30px">
+    <div class="partchip" data-in="h1" data-anim="pop">English Writing</div>
+    <svg class="star" style="width:330px;height:330px" data-in="h1+0.1" data-anim="pop" data-pulse="h1+1.2"><use href="#star"/></svg>
+    <div class="h1 yellow" data-in="h1+0.3">تعبير الإنجليزي جاهز!</div>
+    <div class="h2" data-in="h1+0.7">٤ فقرات قصيرة مع الترجمة</div>
+    <div class="bubble" data-in="h1@0.5" data-anim="pop" style="font-size:54px">الوحدات ٢ · ٣ · ٥ · ٦</div>
+  </section>
+
+  <section class="scene tall" data-in="r1" data-out="u1t" data-anim="fade" style="gap:34px">
+    <div class="qchip" data-in="r1" data-anim="pop">٣ قواعد تضمن الدرجة</div>
+    {rule('A', 'ابدأ كل جملة بحرف كبير', '<b style="color:var(--pink)">I</b> went to Abha', 'r1@0.36')}
+    {rule('.', 'اختم كل جملة بنقطة', 'It was a wonderful trip<b style="color:var(--pink)">.</b>', 'r1@0.62')}
+    {rule('T', 'اكتب عنوانًا للفقرة', 'My Last Trip', 'r1@0.8')}
+  </section>
+{''.join(scenes)}
+
+  <section class="scene mid white" data-in="o1" data-anim="fade" style="gap:30px">
+    <svg class="star" style="width:300px;height:300px" data-in="o1" data-anim="pop" data-pulse="o1+0.4"><use href="#star"/></svg>
+    <div class="gold" data-in="o1+0.3" data-anim="pop"><small>نصيحة نجم</small><div>غيّر الاسم والمدينة…<br>لتصير فقرتك أنت</div></div>
+    <div class="bubble" data-in="o2" data-anim="pop" style="font-size:54px">احفظ الفيديو وشاركه مع زملائك</div>
+    <div class="h2 yellow" data-in="o2@0.5">بالتوفيق!</div>
+  </section>
+</div>
+<script src="engine.js"></script>
+</body>
+</html>
+''')
+print('beats', len(beats))

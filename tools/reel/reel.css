@@ -7,7 +7,7 @@
   --yellow: #FFD23F; --green: #18A558; --red: #E0263C; --paper: #F7ECEF; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; }
-body { font-family: Baloo, Emoji, sans-serif; font-weight: 700; color: var(--dark); direction: rtl; background: var(--paper); }
+body { font-family: Baloo, BalooL, Emoji, sans-serif; font-weight: 700; color: var(--dark); direction: rtl; background: var(--paper); }
 #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
   background-color: var(--paper);
   background-image: radial-gradient(rgba(216, 2, 99, .07) 12px, transparent 13px), radial-gradient(rgba(216, 2, 99, .05) 12px, transparent 13px);
@@ -145,3 +145,22 @@ body { font-family: Baloo, Emoji, sans-serif; font-weight: 700; color: var(--dar
 .eqn .bx { width: 132px; height: 132px; border: 8px dashed var(--pink); border-radius: 24px; display: grid; place-items: center; background: #fff; color: var(--pink); }
 .eqn.sm .bx { width: 104px; height: 104px; }
 .numcard.xs { font-size: 62px; padding: 2px 18px; border-radius: 20px; }
+
+/* English writing reels */
+@font-face { font-family: BalooL; font-weight: 500; src: url(node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-latin-500-normal.woff2); }
+@font-face { font-family: BalooL; font-weight: 700; src: url(node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-latin-700-normal.woff2); }
+@font-face { font-family: BalooL; font-weight: 800; src: url(node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-latin-800-normal.woff2); }
+.scene.tall { top: 310px; gap: 26px; }
+.etitle { font-size: 66px; font-weight: 800; color: var(--pink); direction: ltr; }
+.para { padding: 26px 40px; text-align: left; }
+.ln { opacity: .28; margin-bottom: 20px; }
+.ln:last-child { margin-bottom: 0; }
+.ln.read { opacity: 1; }
+.ln .en { direction: ltr; text-align: left; font-size: 43px; font-weight: 700; line-height: 1.3; }
+.ln .ar { direction: rtl; text-align: right; font-size: 34px; font-weight: 500; color: var(--purple); line-height: 1.35; }
+.ln .en b { color: var(--pink); font-weight: 800; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; direction: ltr; margin-top: 8px; }
+.chips span { background: var(--pink); color: #fff; font-size: 34px; padding: 0 18px; border-radius: 12px; }
+.rulec { display: flex; align-items: center; gap: 26px; text-align: right; font-size: 50px; font-weight: 800; }
+.rulec i { flex: none; width: 110px; height: 110px; border-radius: 28px; background: var(--pink); color: #fff; font-style: normal; display: grid; place-items: center; font-size: 70px; }
+.rulec small { display: block; direction: ltr; text-align: right; font-size: 38px; font-weight: 700; color: var(--purple); }
