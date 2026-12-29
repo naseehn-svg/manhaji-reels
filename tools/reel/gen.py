@@ -70,8 +70,8 @@ def stamp(ok, t, small=''):
     return f'<div class="answer txt no"{A(t, anim="pop")}><svg><use href="#cross"/></svg>خطأ{sm}</div>'
 
 
-def wrong(text, t, out=None, strike=None):
-    return f'<div class="wrong" style="font-size:92px;justify-self:center"{A(t, out, "pop", on=(strike + ":x") if strike else None)}>{text}</div>'
+def wrong(text, t, out=None, strike=None, fs=92):
+    return f'<div class="wrong" style="font-size:{fs}px;justify-self:center"{A(t, out, "pop", on=(strike + ":x") if strike else None)}>{text}</div>'
 
 
 def nums(items, cls='sm', gap=18, t=None, out=None, rtl=False):
@@ -92,6 +92,25 @@ def emo(e, n, base, step=0.12, size=96, off=0.0, out=None):
 def grid(r, c, t, out=None):
     it = ''.join(f'<i class="r{y + 1}"></i>' for y in range(r) for _ in range(c))
     return f'<div class="grid" style="grid-template-columns:repeat({c},auto)"{A(t, out, "pop")}>{it}</div>'
+
+
+def mc(opts, ok, t, tok, out=None, fs=44):
+    """Vertical multiple-choice list; option `ok` turns green at time tok."""
+    rows = ''.join(f'<div class="optl"{A(on=f"{tok}:ok") if i == ok else ""}><b>{"أبجد"[i]}</b><span>{o}</span></div>' for i, o in enumerate(opts))
+    return f'<div class="optlist" style="font-size:{fs}px"{A(t, out)}>{rows}</div>'
+
+
+def mc2(opts, ok, t, tok, out=None, fs=64):
+    """2x2 grid for one-word options."""
+    rows = ''.join(f'<div class="opt" style="font-size:{fs}px"{A(on=f"{tok}:ok") if i == ok else ""}><b>{"أبجد"[i]}</b>{o}</div>' for i, o in enumerate(opts))
+    return f'<div class="opts"{A(t, out)}>{rows}</div>'
+
+
+def parts(items, gap=26):
+    """Labelled words in a row: (word, label, time, tag class)."""
+    c = ''.join(f'<div class="chunk"{A(x[2], anim="pop")}><div class="numcard sm" style="direction:rtl;font-size:{x[4] if len(x) > 4 else 74}px">{x[0]}</div>'
+                f'<div class="tag {x[3]}">{x[1]}</div></div>' for x in items)
+    return f'<div class="row" style="gap:{gap}px;align-items:flex-start">{c}</div>'
 
 
 def slot(*kids):
@@ -133,7 +152,7 @@ def build(part, R):
             beats.append(b)
             if k == 0 and q.get('timer'): beats.append({"id": f"q{qi + 1}t", "timer": 2})
         if scored:
-            score += 1; qn += 1
+            score += q.get('marks', 1); qn += 1
             steps.append(f"{ids[q.get('score_beat', len(ids) - 1)]}:{score}")
         nxt = f"q{qi + 2}a" if qi + 1 < len(R['qs']) else "o1"
         chip = q.get('chip') or (f"السؤال {AR(qn)}" if not q.get('trap') else "انتبه… فخّ!")
@@ -149,8 +168,9 @@ def build(part, R):
     {TIMER % f"q{qi + 1}t" if q.get('timer') else ''}
   </section>''')
     beats += [{"id": "o1", "vo": R['o1'], "sfx": "tada", "gap": 0.5}, {"id": "o2", "vo": R['o2'], "gap": 1.0}]
-    assert score == R['start'] + sum(1 for q in R['qs'] if q.get('score', True))
-    name = f"reel{part:02d}"
+    name = R.get('name', f"reel{part:02d}")
+    series = R.get('series', 'تحدّي الـ٤٠ من ٤٠ · رياضيات ثالث ابتدائي')
+    hookbub = R.get('hookbub', f"معنا الآن {AR(R['start'])} من ٤٠ … نكمل!")
     cfg = '{\n  "voice": "ar-SA-HamedNeural",\n  "rate": "%s",\n  "gap": 0.22,\n  "scenes": [\n' + ',\n'.join(
         '    ' + json.dumps(b, ensure_ascii=False) for b in beats) + '\n  ]\n}\n'
     cfg = cfg % R.get('rate', '+18%')
@@ -170,18 +190,18 @@ def build(part, R):
   <div class="pinkbg" data-out="{q1}" data-anim="fade">{SQUARES}</div>
   <div class="pinkbg" data-in="o1" data-anim="fade">{SQUARES}</div>
   <img id="logo" src="assets/logo.png" alt="منهجي">
-  <div id="series"><span>تحدّي الـ٤٠ من ٤٠ · رياضيات ثالث ابتدائي</span></div>
+  <div id="series"><span>{series}</span></div>
   <div id="counter" data-in="{q1}" data-out="o1" data-anim="fade" data-start="{R['start']}" data-steps="{' '.join(steps)}">
     <div class="pill"><svg><use href="#star"/></svg><span dir="rtl"><span class="num">٠</span> من ٤٠</span></div>
     <div class="track"><div class="fill"></div></div>
   </div>
 
   <section class="scene mid white" data-out="{q1}" data-anim="fade" style="gap:30px">
-    <div class="partchip" data-in="h1" data-anim="pop">الجزء {AR(part)} من ٧</div>
+    <div class="partchip" data-in="h1" data-anim="pop">الجزء {AR(part)} من {R.get('parts', '٧')}</div>
     <svg class="star" style="width:330px;height:330px" data-in="h1+0.1" data-anim="pop" data-pulse="h1+1.2"><use href="#star"/></svg>
     <div class="h1 yellow" data-in="h1+0.3">{R['title']}</div>
     <div class="h2" data-in="h1+0.7">{R['hook']}</div>
-    <div class="bubble" data-in="h1+1.2" data-anim="pop" style="font-size:54px">معنا الآن {AR(R['start'])} من ٤٠ … نكمل!</div>
+    <div class="bubble" data-in="h1+1.2" data-anim="pop" style="font-size:54px">{hookbub}</div>
   </section>
 {''.join(scenes)}
 
@@ -203,6 +223,9 @@ def build(part, R):
 
 
 if __name__ == '__main__':
-    from reels_data import REELS
+    import importlib
+    mod = 'reels_data'
+    if len(sys.argv) > 1 and not sys.argv[1].isdigit(): mod = sys.argv.pop(1)
+    REELS = importlib.import_module(mod).REELS
     for p in ([int(x) for x in sys.argv[1:]] or sorted(REELS)):
         build(p, REELS[p])

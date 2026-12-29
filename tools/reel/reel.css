@@ -164,3 +164,19 @@ body { font-family: Baloo, BalooL, Emoji, sans-serif; font-weight: 700; color: v
 .rulec { display: flex; align-items: center; gap: 26px; text-align: right; font-size: 50px; font-weight: 800; }
 .rulec i { flex: none; width: 110px; height: 110px; border-radius: 28px; background: var(--pink); color: #fff; font-style: normal; display: grid; place-items: center; font-size: 70px; }
 .rulec small { display: block; direction: ltr; text-align: right; font-size: 38px; font-weight: 700; color: var(--purple); }
+
+/* Arabic-language reels */
+.optlist { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.optl { background: #fff; border-radius: 24px; padding: 8px 18px; display: flex; align-items: center; gap: 20px; font-weight: 700; line-height: 1.3;
+  border: 6px solid transparent; box-shadow: 0 8px 0 rgba(45, 42, 50, .08); text-align: right; }
+.optl > b { flex: none; background: var(--paper); color: var(--pink); width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; font-size: 44px; }
+.optl.ok { border-color: var(--green); background: #E8F8EE; }
+.optl.ok > b { background: var(--green); color: #fff; }
+.answer.s { font-size: 60px; padding: 14px 40px; gap: 22px; line-height: 1.3; text-align: center; }
+.answer.s svg { width: 80px; height: 80px; flex: none; }
+.note b { color: var(--pink); } .note i { font-style: normal; color: var(--green); }
+.card.note { font-size: 46px; line-height: 1.45; }
+.card.sent { font-size: 62px; font-weight: 800; line-height: 1.4; }
+.card.sent b { color: var(--pink); } .card.sent i { font-style: normal; color: var(--green); }
+.line { font-weight: 800; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 7px; text-underline-offset: 0; text-decoration-skip-ink: none; }
+.optl em { font-style: normal; color: var(--pink); font-weight: 800; }
