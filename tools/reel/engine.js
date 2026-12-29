@@ -65,7 +65,7 @@
       }
     }
     if (counter) {
-      let v = 0, last = -9;
+      let v = +(counter.el.dataset.start || 0), last = -9;
       for (const s of counter.steps) if (t >= s.t) { v = s.v; last = s.t; }
       counter.num.textContent = AR(v);
       counter.bar.style.width = (v / 40 * 100) + '%';
