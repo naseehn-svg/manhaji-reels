@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تحدّي الـ٤٠ من ٤٠ — الجزء ١</title>
+<link rel="stylesheet" href="reel.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="star" viewBox="0 0 200 200">
+    <path d="M100 12l26 54 60 8-44 42 11 60-53-29-53 29 11-60-44-42 60-8z" fill="#FFD23F" stroke="#F7931E" stroke-width="9" stroke-linejoin="round"/>
+    <circle cx="80" cy="96" r="9" fill="#2D2A32"/><circle cx="120" cy="96" r="9" fill="#2D2A32"/>
+    <circle cx="83" cy="93" r="3" fill="#fff"/><circle cx="123" cy="93" r="3" fill="#fff"/>
+    <path d="M80 118q20 20 40 0" fill="none" stroke="#2D2A32" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="66" cy="112" r="8" fill="#F7931E" opacity=".5"/><circle cx="134" cy="112" r="8" fill="#F7931E" opacity=".5"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="#fff"/><path d="M28 52l15 15 30-34" fill="none" stroke="#18A558" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="croc" viewBox="0 0 220 200">
+    <path d="M36 100L196 30M36 100L196 170" stroke="#3BAA35" stroke-width="40" stroke-linecap="round" fill="none"/>
+    <path d="M70 100l14-17 14 11 14-17 14 11 14-17 14 11 14-17 12 8" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M70 100l14 17 14-11 14 17 14-11 14 17 14-11 14 17 12-8" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="74" cy="52" r="20" fill="#3BAA35"/><circle cx="76" cy="50" r="11" fill="#fff"/><circle cx="79" cy="51" r="5" fill="#2D2A32"/>
+  </symbol>
+</svg>
+
+<div id="stage">
+  <!-- pink backdrop for hook / intro / outro -->
+  <div class="pinkbg" data-out="q1a" data-anim="fade">
+    <i style="left:70px;top:1500px;width:90px;height:90px;background:#A8C523"></i><i style="left:190px;top:1620px;width:60px;height:60px;background:#00A2D6"></i>
+    <i style="left:860px;top:1540px;width:110px;height:110px;background:#7A1F8C"></i><i style="left:760px;top:1680px;width:70px;height:70px;background:#F7931E"></i>
+    <i style="left:480px;top:1640px;width:50px;height:50px;background:#FFD23F"></i>
+  </div>
+  <div class="pinkbg" data-in="o1" data-anim="fade">
+    <i style="left:70px;top:1560px;width:90px;height:90px;background:#A8C523"></i><i style="left:880px;top:1580px;width:100px;height:100px;background:#00A2D6"></i>
+    <i style="left:500px;top:1680px;width:60px;height:60px;background:#FFD23F"></i>
+  </div>
+
+  <img id="logo" src="assets/logo.png" alt="منهجي">
+  <div id="series"><span>تحدّي الـ٤٠ من ٤٠ · رياضيات ثالث ابتدائي</span></div>
+  <div id="counter" data-in="q1a" data-out="o1" data-anim="fade" data-steps="q1e:1 q2d:2 q3c:3 q4d:4">
+    <div class="pill"><svg><use href="#star"/></svg><span dir="rtl"><span class="num">٠</span> من ٤٠</span></div>
+    <div class="track"><div class="fill"></div></div>
+  </div>
+
+  <!-- HOOK -->
+  <section class="scene mid white" data-out="i1" data-anim="fade">
+    <div class="h2" data-in="h1">اختبار نهاية الفصل الأول ١٤٤٧هـ</div>
+    <div class="score yellow" data-in="h1+0.3" data-anim="pop" data-pulse="h1+1.6" dir="rtl">٤٠<small>من</small>٤٠</div>
+    <div class="h1" data-in="h1+0.9">تريد الدرجة الكاملة؟</div>
+    <div class="gold" data-in="h2" data-anim="pop"><small>نحلّ الاختبار كاملًا · الجزء ١ من ٧</small><div>٤٠ سؤالًا… نحلّها معًا!</div></div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="scene mid white" data-in="i1" data-out="q1a" data-anim="fade">
+    <svg class="star" data-in="i1" data-anim="pop" data-pulse="i1+1.2"><use href="#star"/></svg>
+    <div class="h1" data-in="i1+0.3">أنا <span class="yellow">نجم</span>!</div>
+    <div class="bubble" data-in="i1+1.3" data-anim="pop">كل سؤال نحلّه = درجة في جيبك</div>
+  </section>
+
+  <!-- Q1 : compare -->
+  <section class="scene" data-in="q1a" data-out="q2a" data-anim="fade">
+    <div class="qchip" data-in="q1a">السؤال ١<small>س١ · فقرة ١</small></div>
+    <div class="card qtext" data-in="q1a+0.2">ما العدد المناسب في الفراغ؟</div>
+    <div class="row ltr" data-in="q1a+0.9" data-anim="pop">
+      <div class="blank"></div>
+      <div class="slot" style="width:200px;height:190px">
+        <div class="big" data-out="q1b" data-anim="fade" style="color:var(--pink)">&lt;</div>
+        <svg data-in="q1b" data-anim="pop" data-pulse="q1b+1.6" style="width:200px;height:182px"><use href="#croc"/></svg>
+      </div>
+      <div class="big">١٨٩٥٦</div>
+    </div>
+    <div class="row ltr" style="justify-content:space-between;padding:0 30px;margin-top:-14px;height:64px">
+      <div class="tag" data-in="q1c@0.3" data-anim="pop">الأصغر</div>
+      <div class="tag pk" data-in="q1b@0.6" data-anim="pop">الأكبر</div>
+    </div>
+    <div class="slot" style="width:100%">
+      <div class="opts" data-in="q1a+1.4" data-out="q1d">
+        <div class="opt" data-on="q1e:ok"><b>أ</b>١٨٩٥٠</div><div class="opt"><b>ب</b>١٨٩٥٨</div>
+        <div class="opt"><b>ج</b>١٩٦٥٨</div><div class="opt"><b>د</b>١٩٨٥٦</div>
+      </div>
+      <div data-in="q1d" data-out="q1e" style="display:flex;flex-direction:column;gap:16px">
+        <div class="cells">
+          <div class="cell" data-on="q1d@0.30:same">١</div><div class="cell" data-on="q1d@0.36:same">٨</div><div class="cell" data-on="q1d@0.42:same">٩</div>
+          <div class="cell" data-on="q1d@0.48:same">٥</div><div class="cell" data-on="q1d@0.72:diff" data-pulse="q1d@0.86">٦</div>
+        </div>
+        <div class="cells">
+          <div class="cell" data-on="q1d@0.30:same">١</div><div class="cell" data-on="q1d@0.36:same">٨</div><div class="cell" data-on="q1d@0.42:same">٩</div>
+          <div class="cell" data-on="q1d@0.48:same">٥</div><div class="cell" data-on="q1d@0.72:diff" data-pulse="q1d@0.86">٠</div>
+        </div>
+      </div>
+      <div class="answer" data-in="q1e" data-anim="pop" style="justify-self:center"><svg><use href="#check"/></svg>١٨٩٥٠</div>
+    </div>
+    <div class="guide" data-in="q1b"><svg><use href="#star"/></svg><div class="slot"><div class="bubble" data-in="q1b" data-out="q1d" data-anim="pop">التمساح يفتح فمه على الأكبر</div><div class="bubble" data-in="q1d" data-out="q1e" data-anim="pop">قارِن من اليسار… منزلةً منزلة</div><div class="bubble" data-in="q1e"  data-anim="pop">أول اختلاف يحسمها!</div></div></div>
+    <div class="timer" data-timer="q1t"><div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#fff" stroke="#F3D3E0" stroke-width="18"/><circle class="ring" cx="100" cy="100" r="80" fill="none" stroke="#D80263" stroke-width="18" stroke-linecap="round"/></svg><div class="tnum">٣</div></div><span>جاوب قبل نجم!</span></div>
+  </section>
+
+  <!-- Q2 : order -->
+  <section class="scene" data-in="q2a" data-out="q3a" data-anim="fade">
+    <div class="qchip" data-in="q2a">السؤال ٢<small>س١ · فقرة ٥</small></div>
+    <div class="card qtext" data-in="q2a+0.2">رتّب من الأصغر إلى الأكبر</div>
+    <div class="row ltr" data-in="q2a+0.9" data-anim="pop" style="gap:22px">
+      <div class="numcard sm">٥<u data-on="q2c@0.62:hl">٩</u>١</div>
+      <div class="numcard sm" data-on="q2b@0.3:pu" data-pulse="q2b@0.3">٣٧٨٩</div>
+      <div class="numcard sm">٥<u data-on="q2c@0.62:hl">٢</u>١</div>
+    </div>
+    <div class="row" style="height:64px;margin-top:-10px">
+      <div class="tag pu" data-in="q2b@0.4" data-out="q2c" data-anim="pop">٤ منازل = الأكبر</div>
+    </div>
+    <div data-in="q2d" style="width:100%;display:flex;flex-direction:column;gap:18px;align-items:center">
+      <div class="row" style="gap:14px">
+        <div class="numcard sm ok" data-in="q2d@0.12" data-anim="pop">٥٢١</div><div class="arrow" data-in="q2d@0.30">‹</div>
+        <div class="numcard sm ok" data-in="q2d@0.36" data-anim="pop">٥٩١</div><div class="arrow" data-in="q2d@0.55">‹</div>
+        <div class="numcard sm ok" data-in="q2d@0.62" data-anim="pop">٣٧٨٩</div>
+      </div>
+      <div class="row" style="justify-content:space-between;padding:0 20px">
+        <div class="tag" data-in="q2d@0.12">الأصغر</div><div class="tag pk" data-in="q2d@0.62">الأكبر</div>
+      </div>
+    </div>
+    <div class="guide" data-in="q2b"><svg><use href="#star"/></svg><div class="slot"><div class="bubble" data-in="q2b" data-out="q2c" data-anim="pop">عُدّ المنازل أولًا</div><div class="bubble" data-in="q2c" data-out="q2d" data-anim="pop">قارِن العشرات: ٢ أصغر من ٩</div><div class="bubble" data-in="q2d"  data-anim="pop">ترتيب صحيح، أحسنت!</div></div></div>
+    <div class="timer" data-timer="q2t"><div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#fff" stroke="#F3D3E0" stroke-width="18"/><circle class="ring" cx="100" cy="100" r="80" fill="none" stroke="#D80263" stroke-width="18" stroke-linecap="round"/></svg><div class="tnum">٣</div></div><span>جاوب قبل نجم!</span></div>
+  </section>
+
+  <!-- Q3 : place value -->
+  <section class="scene" data-in="q3a" data-out="q4a" data-anim="fade">
+    <div class="qchip" data-in="q3a">السؤال ٣<small>س٣ · فقرة ٣</small></div>
+    <div class="card qtext" data-in="q3a+0.2">ما القيمة المنزلية للرقم <span class="hl4">٤</span> ؟</div>
+    <div class="slot" style="width:100%">
+    <div class="row ltr" data-in="q3a+0.9" data-anim="pop" data-out="q3b">
+      <span class="em" style="font-size:150px">🐘</span>
+      <div class="big">٦<span class="hl4">٤</span>٠٣</div><div class="tag or">كجم</div>
+    </div>
+    <div data-in="q3b" style="display:flex;flex-direction:column;gap:14px">
+      <div class="cells">
+        <div class="cell head" style="width:200px">الألوف</div><div class="cell head" style="width:200px" data-on="q3b@0.3:diff">المئات</div>
+        <div class="cell head" style="width:200px">العشرات</div><div class="cell head" style="width:200px">الآحاد</div>
+      </div>
+      <div class="cells">
+        <div class="cell" style="width:200px">٦</div><div class="cell" style="width:200px" data-on="q3b@0.3:diff" data-pulse="q3b@0.3">٤</div>
+        <div class="cell" style="width:200px">٠</div><div class="cell" style="width:200px">٣</div>
+      </div>
+    </div>
+    </div>
+    <div class="answer" data-in="q3c" data-anim="pop"><svg><use href="#check"/></svg>٤٠٠<small>٤ مئات</small></div>
+    <div class="guide" data-in="q3b"><svg><use href="#star"/></svg><div class="slot"><div class="bubble" data-in="q3b" data-out="q3c" data-anim="pop">كل رقم له بيت يسكن فيه</div><div class="bubble" data-in="q3c"  data-anim="pop">٤ في المئات = ٤٠٠</div></div></div>
+    <div class="timer" data-timer="q3t"><div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#fff" stroke="#F3D3E0" stroke-width="18"/><circle class="ring" cx="100" cy="100" r="80" fill="none" stroke="#D80263" stroke-width="18" stroke-linecap="round"/></svg><div class="tnum">٣</div></div><span>جاوب قبل نجم!</span></div>
+  </section>
+
+  <!-- Q4 : the trap (standard form) -->
+  <section class="scene" data-in="q4a" data-out="o1" data-anim="fade">
+    <div class="qchip trap" data-in="q4a" data-anim="pop" data-pulse="q4a+0.6">انتبه… فخّ!<small>س٤ · فقرة ٢</small></div>
+    <div class="card qtext" data-in="q4a+0.3">اكتب العدد بالأرقام <span class="em">🚗</span></div>
+    <div class="card words" data-in="q4a@0.25"><span class="a" data-on="q4c@0.12:on">خمسة وأربعون</span> ألفًا<br><span class="b" data-on="q4c@0.58:on">وست مئة وتسعة وعشرون</span> كيلومترًا</div>
+    <div class="slot" style="width:100%;margin-top:10px">
+      <div class="wrong ltr" data-in="q4b@0.1" data-out="q4c" data-anim="pop" data-on="q4b@0.5:x" style="justify-self:center">٤٥٠٠٠٦٢٩</div>
+      <div class="row ltr" data-out="q4d" style="gap:40px;align-items:flex-start">
+        <div class="chunk" data-in="q4c@0.2" data-anim="pop"><div class="numcard a">٤٥</div><div class="tag or">قبل «ألف»</div></div>
+        <div class="chunk" data-in="q4c@0.66" data-anim="pop"><div class="numcard b">٦٢٩</div><div class="tag">الباقي</div></div>
+      </div>
+      <div class="answer" data-in="q4d" data-anim="pop" style="justify-self:center"><svg><use href="#check"/></svg>٤٥٦٢٩</div>
+    </div>
+    <div class="guide" data-in="q4b"><svg><use href="#star"/></svg><div class="slot"><div class="bubble" data-in="q4b" data-out="q4c" data-anim="pop">لا تكتب أصفارًا زائدة!</div><div class="bubble" data-in="q4c" data-out="q4d" data-anim="pop">ما قبل «ألف»… ثم الباقي</div><div class="bubble" data-in="q4d"  data-anim="pop">نجوتَ من الفخّ!</div></div></div>
+    <div class="timer" data-timer="q4t"><div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#fff" stroke="#F3D3E0" stroke-width="18"/><circle class="ring" cx="100" cy="100" r="80" fill="none" stroke="#D80263" stroke-width="18" stroke-linecap="round"/></svg><div class="tnum">٣</div></div><span>جاوب قبل نجم!</span></div>
+  </section>
+
+  <!-- OUTRO -->
+  <section class="scene mid white" data-in="o1" data-anim="fade" style="gap:30px">
+    <div class="row ltr" data-in="o1" data-anim="pop" style="gap:10px">
+      <svg style="width:230px;height:230px" data-pulse="o1+0.3"><use href="#star"/></svg><div class="score yellow" style="font-size:190px" dir="rtl">٤<small>من</small>٤٠</div>
+    </div>
+    <div class="h2" data-in="o1+0.4">٤ درجات في جيبك!</div>
+    <div class="gold" data-in="o1@0.38" data-anim="pop"><small>حيلة اليوم</small><div>قارِن من اليسار…<br>وأول اختلاف يحسمها</div></div>
+    <div class="bubble" data-in="o2" data-anim="pop" style="font-size:54px">الجزء ٢: التقريب في ثانيتين <span class="em">👀</span></div>
+    <div class="h2 yellow" data-in="o2@0.6">تابعنا لتكمل الـ٤٠ درجة</div>
+  </section>
+</div>
+<script src="engine.js"></script>
+</body>
+</html>
