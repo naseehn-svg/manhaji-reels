@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Baloo;font-weight:500;src:url(node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-arabic-500-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:700;src:url(node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-arabic-700-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:800;src:url(node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-arabic-800-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:500;src:url(node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-latin-500-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Baloo;font-weight:800;src:url(node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+:root{--pu:#86108a;--pu2:#6b0c70;--pink:#d81b60;--yel:#ffd84d;--grn:#12a569;--blu:#2f80ed;--ink:#2a1230;--lite:#f4eaf4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:Baloo,'DejaVu Sans',sans-serif;font-weight:700}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:130px 70px 150px;opacity:0;overflow:hidden}
+.scene.dark{background:var(--pu);color:#fff}
+.scene.light{background:var(--lite);color:var(--ink)}
+.pat{position:absolute;inset:-200px;background-size:180px 180px;pointer-events:none}
+.dark .pat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect x='30' y='30' width='120' height='120' rx='22' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='5'/%3E%3Crect x='68' y='68' width='44' height='44' rx='9' fill='%23ffffff' fill-opacity='.06'/%3E%3C/svg%3E")}
+.light .pat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect x='30' y='30' width='120' height='120' rx='22' fill='none' stroke='%2386108a' stroke-opacity='.07' stroke-width='5'/%3E%3Crect x='68' y='68' width='44' height='44' rx='9' fill='%2386108a' fill-opacity='.05'/%3E%3C/svg%3E")}
+.scene>*{position:relative}
+.scene>.pat{position:absolute}
+.logo{width:244px;height:104px;border-radius:30px;background:#fff url(logo.png) center/cover;box-shadow:0 8px 24px rgba(0,0,0,.18);flex:none}
+.chip{margin-top:34px;padding:8px 38px 12px;border-radius:999px;font-size:44px;font-weight:800;flex:none}
+.dark .chip{background:#fff;color:var(--pu)}
+.light .chip{background:var(--pu);color:#fff}
+.body{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px}
+h1{font-size:104px;font-weight:800;line-height:1.25;text-align:center}
+h2{font-size:64px;font-weight:800;text-align:center;line-height:1.3}
+.yel{color:var(--yel)} .pinkt{color:var(--pink)} .grnt{color:var(--grn)} .put{color:var(--pu)}
+.card{width:100%;border-radius:44px;padding:40px 46px;display:flex;flex-direction:column;align-items:center;gap:22px;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+.dark .card{background:#fff;color:var(--ink)}
+.light .card{background:#fff;color:var(--ink)}
+.card.pu{background:var(--pu);color:#fff}
+.tag{align-self:flex-start;padding:4px 30px 9px;border-radius:999px;font-size:42px;font-weight:800;color:#fff}
+.tag.red{background:var(--pink)} .tag.grn{background:var(--grn)} .tag.yl{background:var(--yel);color:var(--ink)} .tag.pu{background:var(--pu)} .tag.bl{background:var(--blu)}
+.note{font-size:50px;font-weight:700;text-align:center;line-height:1.45}
+.small{font-size:42px;font-weight:500;text-align:center;line-height:1.45;opacity:.85}
+.m{font-size:92px;font-weight:800;direction:rtl;white-space:nowrap;line-height:1.35;text-align:center}
+.m.big{font-size:112px} .m.mid{font-size:76px} .m.sm{font-size:62px}
+.m sub{font-size:.5em;vertical-align:-0.25em;margin-inline-start:2px}
+.n,.g{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.row{display:flex;align-items:center;justify-content:center;gap:26px;width:100%}
+.rows{display:flex;flex-direction:column;gap:6px;align-items:center}
+.res{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;color:#fff;line-height:1;padding-bottom:14px;flex:none}
+.res.red{background:var(--pink)} .res.grn{background:var(--grn)}
+.pill{padding:10px 34px 16px;border-radius:26px;font-size:66px;font-weight:800;background:var(--lite);color:var(--pu);white-space:nowrap}
+.dark .scene-pill,.pill.w{background:#fff}
+.pill.y{background:var(--yel);color:var(--ink)}
+.pill.p{background:var(--pu);color:#fff}
+.box{padding:6px 26px 12px;border-radius:24px;border:6px dashed transparent;position:relative;display:inline-block}
+.box.b1{border-color:var(--pink);background:rgba(216,27,96,.08)}
+.box.b2{border-color:var(--blu);background:rgba(47,128,237,.08)}
+.lbls{display:flex;gap:30px;justify-content:center;width:100%}
+.lbl{font-size:44px;font-weight:800;color:#fff;padding:6px 28px 12px;border-radius:20px;white-space:nowrap}
+.lbl.b1{background:var(--pink)} .lbl.b2{background:var(--blu)}
+.sys{flex-direction:row;align-items:center;gap:36px;padding:28px 40px}
+.sys svg{flex:none;width:230px;height:230px;border-radius:26px;background:var(--lite)}
+.sys .tx{flex:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.sys .tx b{font-size:62px;font-weight:800;color:var(--pu);line-height:1.2}
+.sys .tx span{font-size:46px;font-weight:700}
+.sys .tx i{font-style:normal;font-size:38px;font-weight:500;opacity:.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;width:100%}
+.grid .card{padding:26px 20px 30px;gap:6px}
+.sym{font-size:150px;font-weight:800;line-height:1;color:var(--pu);font-family:'DejaVu Sans',sans-serif}
+.gs{font-family:'DejaVu Sans',sans-serif;font-weight:700;color:var(--pink);padding:0 .12em}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;direction:rtl}
+.frac span{padding:0 20px}
+.frac .bar{width:100%;height:8px;border-radius:4px;background:currentColor;margin:10px 0 2px;padding:0}
+.compass{position:relative;width:520px;height:400px;flex:none}
+.compass .ax{position:absolute;background:#fff;border-radius:5px}
+.compass .h{left:60px;right:60px;top:195px;height:10px}
+.compass .v{top:40px;bottom:40px;left:255px;width:10px}
+.compass .q{position:absolute;font-size:60px;font-weight:800;display:flex;align-items:center;gap:10px;direction:ltr;font-family:Baloo,'DejaVu Sans'}
+.compass .q b{display:inline-flex;width:76px;height:76px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:64px;padding-bottom:8px}
+.pl{background:var(--grn)} .mi{background:var(--pink)}
+.bigword{font-size:130px;font-weight:800;line-height:1;color:var(--pu);min-width:170px;text-align:center}
+.hrow{flex-direction:row;align-items:center;gap:34px;padding:30px 44px}
+.hrow .tx{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.hrow .tx b{font-size:64px;font-weight:800}
+.hrow .tx span{font-size:44px;font-weight:500;opacity:.8}
+.seq{display:flex;gap:22px;justify-content:center;align-items:center;width:100%}
+.seq .pill{font-size:60px;padding:8px 26px 14px}
+.step{font-size:44px;font-weight:800;color:var(--pink)}
+.float{position:absolute;font-size:150px;font-weight:800;opacity:.13;font-family:'DejaVu Sans'}
+#bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:rgba(0,0,0,.18);z-index:50}
+#bar i{display:block;height:100%;background:var(--yel);width:0;margin-right:0;margin-left:auto}
+.el{opacity:0;will-change:transform,opacity}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="scene dark" data-id="intro"><div class="pat"></div>
+ <span class="float" style="top:330px;right:90px">×</span><span class="float" style="top:520px;left:80px">÷</span>
+ <span class="float" style="bottom:420px;right:110px">≥</span><span class="float" style="bottom:300px;left:120px">±</span>
+ <div class="logo"></div>
+ <div class="body">
+  <h1 class="el" data-cue="0" data-fx="pop">أهمّ القواعد<br><span class="yel">في الرياضيات</span></h1>
+  <div class="pill w el" data-cue="0" data-d=".5">ثالث متوسط · الفصل الدراسي الأول</div>
+  <div class="row el" data-cue="1" style="margin-top:40px">
+   <div class="pill y">الإشارات</div><div class="pill y">المتتابعات</div><div class="pill y">الميل</div>
+  </div>
+  <div class="row el" data-cue="1" data-d=".35">
+   <div class="pill y">أنظمة المعادلات</div><div class="pill y">المتباينات</div>
+  </div>
+ </div>
+</section>
+
+<section class="scene light" data-id="signs1"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">قاعدة الإشارات</div>
+ <div class="body">
+  <h2 class="el" data-cue="0">الضرب <span class="pinkt">×</span> والقسمة <span class="pinkt">÷</span></h2>
+  <div class="card el" data-cue="1"><span class="tag red">الاختلاف</span>
+   <div class="row"><div class="rows"><div class="m">(+) × (<span class="n">−</span>)</div><div class="m">(<span class="n">−</span>) × (+)</div></div>
+   <div class="m">=</div><div class="res red">−</div></div>
+   <div class="note pinkt">الناتج سالب</div></div>
+  <div class="card el" data-cue="2"><span class="tag grn">الاتفاق</span>
+   <div class="row"><div class="rows"><div class="m">(+) × (+)</div><div class="m">(<span class="n">−</span>) × (<span class="n">−</span>)</div></div>
+   <div class="m">=</div><div class="res grn">+</div></div>
+   <div class="note grnt">الناتج موجب</div></div>
+ </div>
+</section>
+
+<section class="scene dark" data-id="signs2"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">قاعدة الإشارات</div>
+ <div class="body">
+  <h2 class="el" data-cue="0">الجمع <span class="yel">+</span> والطرح <span class="yel">−</span></h2>
+  <div class="card el" data-cue="1"><span class="tag grn">التشابه</span>
+   <div class="note">نجمع وننزل الإشارة نفسها</div>
+   <div class="m mid put">(<span class="n">−٣</span>) + (<span class="n">−٥</span>) = <span class="n">−٨</span></div></div>
+  <div class="card el" data-cue="2"><span class="tag red">الاختلاف</span>
+   <div class="note">نطرح ونأخذ إشارة العدد الأكبر</div>
+   <div class="m mid put">(<span class="n">−٧</span>) + ٤ = <span class="n">−٣</span></div></div>
+ </div>
+</section>
+
+<section class="scene light" data-id="nth"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">المتتابعة الحسابية</div>
+ <div class="body" style="gap:38px">
+  <h2 class="el" data-cue="0">طريقة مختصرة للحدّ النوني</h2>
+  <div class="card el" data-cue="0" data-d=".4" style="gap:30px">
+   <div class="m">أ<sub>ن</sub> = <span class="box" data-box="1">د ن</span> + <span class="box" data-box="2">(أ<sub>١</sub> − د)</span></div>
+   <div class="lbls"><span class="lbl b1 el" data-cue="1">الأساس × ن</span><span class="lbl b2 el" data-cue="2">الحد الأول − الأساس</span></div>
+  </div>
+  <div class="card el" data-cue="3"><span class="tag yl">مثال</span>
+   <div class="seq"><span class="pill">٥</span><span class="step"><span class="n">+٣</span></span><span class="pill">٨</span><span class="step"><span class="n">+٣</span></span><span class="pill">١١</span><span class="step">...</span></div>
+   <div class="note">د = ٣ &nbsp;،&nbsp; أ<sub>١</sub> − د = ٢</div>
+   <div class="m put el" data-cue="4" data-fx="pop">أ<sub>ن</sub> = ٣ ن + ٢</div></div>
+ </div>
+</section>
+
+<section class="scene dark" data-id="systems"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">نظام معادلتين خطيتين</div>
+ <div class="body" style="gap:34px">
+  <h2 class="el" data-cue="0">كم عدد الحلول؟</h2>
+  <div class="card sys el" data-cue="1">
+   <svg viewBox="0 0 100 100"><path d="M50 8V92M8 50H92" stroke="#b9a3bb" stroke-width="1.5"/><path d="M22 86L74 12" stroke="#2f80ed" stroke-width="5" stroke-linecap="round"/><path d="M28 14L78 86" stroke="#d81b60" stroke-width="5" stroke-linecap="round"/><circle cx="48.5" cy="46" r="6" fill="#ffd84d" stroke="#2a1230" stroke-width="2"/></svg>
+   <div class="tx"><b>حلّ واحد فقط</b><span>متّسق ومستقل</span><i>مستقيمان متقاطعان</i></div></div>
+  <div class="card sys el" data-cue="2">
+   <svg viewBox="0 0 100 100"><path d="M50 8V92M8 50H92" stroke="#b9a3bb" stroke-width="1.5"/><path d="M24 88L76 12" stroke="#2f80ed" stroke-width="9" stroke-linecap="round"/><path d="M24 88L76 12" stroke="#d81b60" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 7"/></svg>
+   <div class="tx"><b>عدد لا نهائي</b><span>متّسق وغير مستقل</span><i>مستقيمان منطبقان</i></div></div>
+  <div class="card sys el" data-cue="3">
+   <svg viewBox="0 0 100 100"><path d="M50 8V92M8 50H92" stroke="#b9a3bb" stroke-width="1.5"/><path d="M12 84L56 12" stroke="#d81b60" stroke-width="5" stroke-linecap="round"/><path d="M44 88L88 16" stroke="#2f80ed" stroke-width="5" stroke-linecap="round"/></svg>
+   <div class="tx"><b>لا يوجد حلّ</b><span>غير متّسق</span><i>مستقيمان متوازيان</i></div></div>
+ </div>
+</section>
+
+<section class="scene light" data-id="general"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">المتتابعة الحسابية</div>
+ <div class="body">
+  <h2 class="el" data-cue="0">القانون العام للحدّ النوني</h2>
+  <div class="card pu el" data-cue="1" data-fx="pop" style="padding:70px 30px">
+   <div class="m big">أ<sub>ن</sub> = أ<sub>١</sub> + (ن − ١) د</div></div>
+  <div class="row el" data-cue="1" data-d="1.2" style="flex-wrap:wrap">
+   <div class="pill w" style="font-size:50px">أ<sub style="font-size:.55em">١</sub> الحد الأول</div><div class="pill w" style="font-size:50px">د الأساس</div><div class="pill w" style="font-size:50px">ن رقم الحد</div></div>
+ </div>
+</section>
+
+<section class="scene dark" data-id="slopeint"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">المعادلات الخطية</div>
+ <div class="body" style="gap:36px">
+  <h2 class="el" data-cue="0">صيغة الميل والمقطع</h2>
+  <div class="card el" data-cue="1" data-fx="pop" style="padding:50px 30px"><div class="m big put">ص = م س + ب</div></div>
+  <div class="row el" data-cue="2"><div class="pill y" style="font-size:54px">م = الميل</div><div class="pill y" style="font-size:54px">ب = المقطع الصادي</div></div>
+  <div class="compass el" data-cue="3">
+   <div class="ax h"></div><div class="ax v"></div>
+   <div class="q" style="top:-6px;left:150px">↑<b class="pl">+</b></div>
+   <div class="q" style="bottom:-6px;left:150px">↓<b class="mi">−</b></div>
+   <div class="q" style="top:218px;right:-40px">→<b class="pl">+</b></div>
+   <div class="q" style="top:218px;left:-40px"><b class="mi">−</b>←</div>
+  </div>
+ </div>
+</section>
+
+<section class="scene light" data-id="pointslope"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">المعادلات الخطية</div>
+ <div class="body">
+  <h2 class="el" data-cue="0">صيغة الميل ونقطة</h2>
+  <div class="card pu el" data-cue="1" data-fx="pop" style="padding:70px 20px">
+   <div class="m" style="font-size:86px">ص − ص<sub>١</sub> = م (س − س<sub>١</sub>)</div></div>
+  <div class="card el" data-cue="2"><span class="tag yl">متى نستخدمها؟</span>
+   <div class="row"><div class="pill">الميل م</div><div class="m sm">+</div><div class="pill">نقطة (س<sub style="font-size:.55em">١</sub> ، ص<sub style="font-size:.55em">١</sub>)</div></div></div>
+ </div>
+</section>
+
+<section class="scene dark" data-id="ineq"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">المتباينات</div>
+ <div class="body" style="gap:30px">
+  <h2 class="el" data-cue="0">رموز المتباينات</h2>
+  <div class="grid">
+   <div class="card el" data-cue="1"><div class="sym g">&gt;</div><div class="note">أصغر من</div></div>
+   <div class="card el" data-cue="2"><div class="sym g">&lt;</div><div class="note">أكبر من</div></div>
+   <div class="card el" data-cue="3"><div class="sym g">≥</div><div class="note">أصغر من أو يساوي</div></div>
+   <div class="card el" data-cue="4"><div class="sym g">≤</div><div class="note">أكبر من أو يساوي</div></div>
+  </div>
+  <div class="card el" data-cue="5" style="gap:10px"><span class="tag yl">الفتحة نحو العدد الأكبر</span>
+   <div class="small" style="opacity:1;font-weight:700">مجموعة الحل</div>
+   <div class="m mid put">{ س | س <span class="g gs">&lt;</span> ٣ }</div></div>
+ </div>
+</section>
+
+<section class="scene light" data-id="ineqmul"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">المتباينات</div>
+ <div class="body">
+  <h2 class="el" data-cue="0">الضرب والقسمة في المتباينات</h2>
+  <div class="card el" data-cue="0" data-d=".6"><span class="tag grn">على عدد موجب</span>
+   <div class="note grnt el" data-cue="1">الإشارة لا تتغيّر</div>
+   <div class="m mid el" data-cue="1" data-d=".3">٢ س <span class="g gs">&lt;</span> ٦ &nbsp;⟸&nbsp; س <span class="g gs">&lt;</span> ٣</div></div>
+  <div class="card el" data-cue="2"><span class="tag red">على عدد سالب</span>
+   <div class="note pinkt el" data-cue="3">نعكس إشارة المتباينة</div>
+   <div class="m mid el" data-cue="3" data-d=".3"><span class="n">−٢</span> س <span class="g gs">&lt;</span> ٦ &nbsp;⟸&nbsp; س <span class="g gs">&gt;</span> <span class="n">−٣</span></div></div>
+ </div>
+</section>
+
+<section class="scene dark" data-id="compound"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">المتباينات</div>
+ <div class="body" style="gap:30px">
+  <h2 class="el" data-cue="0">المتباينات المركّبة</h2>
+  <div class="card hrow el" data-cue="1"><div class="bigword">أو</div><div class="tx"><b class="pinkt">اتّحاد ∪</b><span>تكفي عبارة واحدة صحيحة</span></div></div>
+  <div class="card hrow el" data-cue="2"><div class="bigword">و</div><div class="tx"><b class="grnt">تقاطع ∩</b><span>العبارتان صحيحتان معًا</span></div></div>
+  <h2 class="el yel" data-cue="3" data-d="-.9" style="font-size:56px;margin-top:10px">القيمة المطلقة | س |</h2>
+  <div class="row">
+   <div class="card el" data-cue="3" style="padding:26px 10px;gap:4px"><div class="note">أصغر من</div><div class="note grnt" style="font-weight:800">تقاطع (و)</div></div>
+   <div class="card el" data-cue="4" style="padding:26px 10px;gap:4px"><div class="note">أكبر من</div><div class="note pinkt" style="font-weight:800">اتّحاد (أو)</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="scene light" data-id="consec"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">المعادلات المتعددة الخطوات</div>
+ <div class="body">
+  <h2 class="el" data-cue="0">الأعداد الصحيحة المتتالية</h2>
+  <div class="card el" data-cue="1"><span class="tag pu">متتالية</span>
+   <div class="seq"><span class="pill">ن</span><span class="pill">ن + ١</span><span class="pill">ن + ٢</span><span class="pill">ن + ٣</span></div>
+   <div class="note pinkt">كلّ عدد يزيد ١</div></div>
+  <div class="card el" data-cue="2"><span class="tag bl">زوجية أو فردية متتالية</span>
+   <div class="seq"><span class="pill">ن</span><span class="pill">ن + ٢</span><span class="pill">ن + ٤</span><span class="pill">ن + ٦</span></div>
+   <div class="note pinkt">كلّ عدد يزيد ٢</div></div>
+ </div>
+</section>
+
+<section class="scene dark" data-id="rect"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">قوانين المستطيل</div>
+ <div class="body">
+  <div class="el" data-cue="0" style="display:grid;grid-template-columns:auto 520px;gap:14px 28px;align-items:center;justify-items:center;margin-bottom:20px;font-size:54px;white-space:nowrap">
+   <div></div><div>الطول (ل)</div>
+   <div>العرض (ض)</div><div style="width:520px;height:300px;border:12px solid var(--yel);border-radius:22px;background:rgba(255,255,255,.1)"></div>
+  </div>
+  <div class="card el" data-cue="1"><span class="tag red">المحيط</span><div class="m put">مح = ٢ (ل + ض)</div></div>
+  <div class="card el" data-cue="2"><span class="tag grn">المساحة</span><div class="m put">م = ل × ض</div></div>
+ </div>
+</section>
+
+<section class="scene light" data-id="standard"><div class="pat"></div>
+ <div class="logo"></div><div class="chip">المعادلات الخطية</div>
+ <div class="body">
+  <div class="card el" data-cue="0" data-d=".2"><span class="tag pu">الصورة القياسية</span>
+   <div class="m put el" data-cue="1" style="padding:20px 0 30px">أ س + ب ص = جـ</div></div>
+  <div class="card el" data-cue="2"><span class="tag red">الميل (معدّل التغيّر)</span>
+   <div class="m put" style="padding:20px 0 30px;display:flex;align-items:center;gap:30px;justify-content:center">م =
+    <span class="frac"><span>ص<sub>٢</sub> − ص<sub>١</sub></span><span class="bar"></span><span>س<sub>٢</sub> − س<sub>١</sub></span></span></div></div>
+ </div>
+</section>
+
+<section class="scene dark" data-id="outro"><div class="pat"></div>
+ <span class="float" style="top:300px;right:90px">+</span><span class="float" style="top:480px;left:90px">=</span>
+ <span class="float" style="bottom:380px;right:120px">÷</span><span class="float" style="bottom:280px;left:110px">×</span>
+ <div class="body">
+  <h1 class="el" data-cue="0" data-fx="pop" style="font-size:92px">هذه أهمّ قواعد<br><span class="yel">الفصل الأول</span></h1>
+  <div class="row el" data-cue="1"><div class="pill y" style="font-size:54px">احفظ المقطع</div><div class="pill y" style="font-size:54px">راجعه قبل الاختبار</div></div>
+  <div class="logo el" data-cue="1" data-d="2.6" data-fx="pop" style="width:488px;height:208px;border-radius:60px;margin-top:70px"></div>
+  <div class="note el" data-cue="1" data-d="3.0" style="font-size:60px">تابعنا للمزيد</div>
+ </div>
+</section>
+
+<div id="bar"><i></i></div>
+</div>
+<script>
+const TL = window.TL || null;
+const ease = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c=1.70158, c3=c+1; return 1 + c3*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const clamp = x => Math.max(0, Math.min(1, x));
+const scenes = [...document.querySelectorAll('.scene')];
+function seek(t){
+  if(!TL) return;
+  TL.scenes.forEach((s,i)=>{
+    const el = scenes[i], lt = t - s.start, on = lt >= 0 && t < s.end + 0.45;
+    el.style.display = on ? 'flex' : 'none';
+    if(!on) return;
+    const p = ease(clamp(lt/0.4));
+    el.style.opacity = i===0 ? 1 : p;
+    el.style.zIndex = lt < s.dur ? 2 : 1;
+    const pat = el.querySelector('.pat');
+    pat.style.transform = `translate(${(lt*6)%180}px,${(lt*6)%180}px)`;
+    el.querySelectorAll('.float').forEach((f,k)=>{ f.style.transform=`translateY(${Math.sin(lt*0.9+k*1.7)*22}px) rotate(${Math.sin(lt*0.6+k)*8}deg)`; });
+    el.querySelectorAll('.el').forEach(e=>{
+      const at = s.cues[+e.dataset.cue||0] + (+e.dataset.d||0) + 0.15;
+      const q = clamp((lt - at)/0.55), fx = e.dataset.fx||'up';
+      e.style.opacity = ease(clamp(q*1.6));
+      e.style.transform = fx==='pop' ? `scale(${0.6+0.4*back(q)})` : `translateY(${(1-ease(q))*70}px)`;
+    });
+    el.querySelectorAll('[data-box]').forEach(b=>{
+      const q = lt >= s.cues[+b.dataset.box] + 0.1;
+      b.className = 'box' + (q ? ' b'+b.dataset.box : '');
+    });
+  });
+  document.querySelector('#bar i').style.width = (100*t/TL.total)+'%';
+}
+window.seek = seek;
+</script>
+</body>
+</html>
