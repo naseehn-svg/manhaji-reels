@@ -1,0 +1,151 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:BB;src:url(fonts/bb.woff2);font-weight:400 800}
+:root{--pur:#8A1A82;--mag:#D4145A;--teal:#12A5C6;--org:#F28C1E;--lime:#B4D334;--ink:#2B2B2E;--lav:#F3EBF4;--yel:#FFD24A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:BB,sans-serif;color:var(--ink);background:var(--lav)}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--lav) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill='none' stroke='%23e6d3e9' stroke-width='7'><rect x='10' y='10' width='100' height='100' rx='16'/><rect x='140' y='140' width='100' height='100' rx='16'/><rect x='158' y='28' width='56' height='56' rx='10' stroke-dasharray='9 7' stroke-width='5'/><rect x='28' y='158' width='56' height='56' rx='10' stroke-dasharray='9 7' stroke-width='5'/></g><g fill='%23e6d3e9'><rect x='42' y='42' width='36' height='36' rx='6'/><rect x='172' y='172' width='36' height='36' rx='6'/></g></svg>")}
+.logo{position:absolute;top:84px;left:50%;margin-left:-150px;width:300px;height:124px;background:#fff;border-radius:34px;box-shadow:0 8px 0 rgba(138,26,130,.13);display:flex;align-items:center;justify-content:center}
+.logo img{width:236px}
+.hdr{position:absolute;top:246px;left:0;right:0;display:flex;justify-content:center;gap:18px;align-items:center}
+.hdr .a{background:var(--pur);color:#fff;font-weight:800;font-size:40px;padding:6px 34px 10px;border-radius:22px}
+.hdr .b{background:#fff;color:var(--pur);font-weight:700;font-size:34px;padding:9px 26px 12px;border-radius:22px;box-shadow:0 5px 0 rgba(138,26,130,.12);display:flex;align-items:center;gap:12px}
+.hdr .b i{width:16px;height:16px;border-radius:50%;background:var(--mag);display:inline-block}
+.scene{position:absolute;inset:0;visibility:hidden}
+.panel{position:absolute;left:60px;top:336px;width:960px;height:540px;border-radius:60px;overflow:hidden;border:12px solid #fff;box-shadow:0 12px 0 rgba(138,26,130,.13);background:#432063}
+.panel svg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:80px;right:80px;top:812px;background:#fff;border-radius:52px;padding:74px 64px 50px;box-shadow:0 14px 0 rgba(138,26,130,.14);border-right:22px solid var(--c,var(--mag))}
+.tag{position:absolute;top:-44px;right:34px;background:var(--yel);font-weight:800;font-size:44px;padding:6px 34px 12px;border-radius:24px;transform:rotate(-2.5deg);box-shadow:0 6px 0 rgba(0,0,0,.1)}
+h1{font-size:98px;line-height:1.22;font-weight:800;letter-spacing:-1px}
+h1 b{color:var(--c,var(--mag))}
+.sub{font-size:56px;font-weight:700;color:var(--pur);margin-top:12px}
+.src{display:inline-flex;align-items:center;gap:14px;margin-top:34px;background:var(--lav);color:#6b5470;font-size:33px;font-weight:600;padding:8px 26px 12px;border-radius:20px}
+.src:before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c,var(--mag))}
+.li{display:flex;align-items:center;gap:26px;font-size:56px;white-space:nowrap;font-weight:800;padding:14px 22px 20px;border-radius:30px;margin-bottom:12px;position:relative}
+.li .hl{position:absolute;inset:0;border-radius:30px;background:#FFF0C2;opacity:0}
+.li span,.li em{position:relative}
+.li em{font-style:normal;flex:none;width:82px;height:82px;border-radius:24px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:52px;padding-bottom:8px}
+.opts{display:flex;gap:28px}
+.opt{flex:1;border-radius:36px;overflow:hidden;border:7px solid var(--k);background:#fff}
+.opt .h{background:var(--k);color:#fff;font-weight:800;font-size:54px;text-align:center;padding:4px 0 14px}
+.opt .t{padding:26px 16px 36px;text-align:center;font-size:44px;font-weight:600;line-height:1.3;min-height:250px}
+.opt .t strong{display:block;font-size:66px;font-weight:800;color:var(--k)}
+.cta{display:inline-block;margin-top:34px;background:var(--pur);color:#fff;font-weight:800;font-size:50px;padding:10px 44px 18px;border-radius:30px;box-shadow:0 8px 0 rgba(0,0,0,.14)}
+.tick{position:absolute;left:60px;right:60px;top:1580px;height:92px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 8px 0 rgba(138,26,130,.12)}
+.tick .lab{position:absolute;right:0;top:0;bottom:0;background:var(--mag);color:#fff;font-weight:800;font-size:40px;padding:10px 34px 0;z-index:2;border-radius:30px}
+.tick .run{position:absolute;top:13px;left:0;white-space:nowrap;font-size:40px;font-weight:700;color:var(--pur);direction:rtl}
+.tick .run i{display:inline-block;width:20px;height:20px;border-radius:6px;margin:0 34px;vertical-align:middle}
+#wipe{position:absolute;inset:0;z-index:9;pointer-events:none}
+#wipe div{position:absolute;left:540px;top:960px;width:100px;height:100px;margin:-50px;border-radius:50%;transform:scale(0)}
+</style></head><body><div id="stage">
+<div class="logo"><img src="logo_t.png"></div>
+<div class="hdr"><div class="a">الموجز التعليمي</div><div class="b"><i></i>1 يناير 2027</div></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35184f"/><stop offset="1" stop-color="#7a2a8a"/></linearGradient>
+<pattern id="rain" width="240" height="240" patternUnits="userSpaceOnUse"><g stroke="#bfe9f5" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M30 10v44M110 70v50M190 20v40M70 150v46M160 170v50M220 110v36M10 200v30"/></g></pattern>
+<g id="city"><rect width="960" height="560" fill="url(#sky)"/>
+<g fill="#2a1240"><rect x="0" y="330" width="120" height="230"/><rect x="130" y="270" width="110" height="290"/><rect x="250" y="360" width="130" height="200"/><rect x="390" y="240" width="120" height="320"/><rect x="520" y="340" width="120" height="220"/><rect x="650" y="290" width="130" height="270"/><rect x="790" y="350" width="170" height="210"/></g>
+<g fill="#FFD24A"><rect x="24" y="360" width="20" height="20" rx="4"/><rect x="70" y="400" width="20" height="20" rx="4"/><rect x="156" y="300" width="20" height="20" rx="4"/><rect x="198" y="350" width="20" height="20" rx="4"/><rect x="156" y="400" width="20" height="20" rx="4"/><rect x="280" y="390" width="20" height="20" rx="4"/><rect x="330" y="440" width="20" height="20" rx="4"/><rect x="416" y="270" width="20" height="20" rx="4"/><rect x="462" y="320" width="20" height="20" rx="4"/><rect x="416" y="380" width="20" height="20" rx="4"/><rect x="550" y="370" width="20" height="20" rx="4"/><rect x="596" y="430" width="20" height="20" rx="4"/><rect x="680" y="320" width="20" height="20" rx="4"/><rect x="730" y="380" width="20" height="20" rx="4"/><rect x="820" y="380" width="20" height="20" rx="4"/><rect x="890" y="430" width="20" height="20" rx="4"/></g></g>
+<g id="cloud"><path d="M60 110a60 60 0 0 1 20-116a80 80 0 0 1 150-16a66 66 0 0 1 96 44a52 52 0 0 1-8 88z"/></g>
+</defs></svg>
+
+<!-- scenes are filled by JS -->
+<div id="scenes"></div>
+
+<div class="tick"><div class="lab">أبرز النقاط</div><div class="run" id="run"></div></div>
+<div id="wipe"></div>
+</div>
+<script>
+const TTS=[{"dur": 5.496}, {"dur": 8.16}, {"dur": 7.224}, {"dur": 6.36}, {"dur": 6.936}, {"dur": 10.416}, {"dur": 9.096}, {"dur": 5.784}, {"dur": 8.088}];
+const LEAD=0.35, TRIM=0.4;
+let st=[],en=[],acc=LEAD;
+TTS.forEach(s=>{st.push(acc);acc+=s.dur-TRIM;en.push(acc)});
+const END=acc+0.5, WIPE=0.75, TOTAL=END+WIPE;
+const rainLayer=(extra='')=>`<svg viewBox="0 0 960 560" preserveAspectRatio="xMidYMid slice"><use href="#city"/>
+<g class="rain" transform="rotate(10 480 280)"><rect class="rr" x="-200" y="-400" width="1400" height="1400" fill="url(#rain)"/></g>
+<g fill="#cfc3dc"><use href="#cloud" class="cl" data-x="40" data-y="40" transform="translate(40 40)"/><use href="#cloud" class="cl" data-x="560" data-y="20" transform="translate(560 20) scale(1.15)" data-s="1.15"/><use href="#cloud" class="cl" data-x="300" data-y="-30" transform="translate(300 -30) scale(.9)" data-s=".9" fill="#e6dcef"/></g>${extra}</svg>`;
+const pin=(x,y,c,at)=>`<g data-at="${at}" data-fx="pop" data-o="${x}px ${y}px"><path transform="translate(${x-45} ${y-120})" d="M45 0a45 45 0 0 1 45 45c0 34-45 75-45 75S0 79 0 45A45 45 0 0 1 45 0z" fill="${c}" stroke="#fff" stroke-width="7"/><circle cx="${x}" cy="${y-75}" r="15" fill="#fff"/></g>`;
+const SC=[
+{c:'var(--mag)',panel:rainLayer(`<g data-at=".5" data-fx="pop" data-o="480px 330px"><g transform="translate(350 170) rotate(-6)"><rect width="260" height="320" rx="26" fill="#fff"/><rect x="34" y="44" width="150" height="22" rx="11" fill="#8A1A82"/><g fill="#e3d3e6"><rect x="34" y="100" width="192" height="16" rx="8"/><rect x="34" y="140" width="192" height="16" rx="8"/><rect x="34" y="180" width="140" height="16" rx="8"/><rect x="34" y="220" width="192" height="16" rx="8"/></g><circle cx="200" cy="266" r="30" fill="#B4D334"/><path d="M186 266l10 10l18-20" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>`),
+ card:`<div class="tag">تعليق الدراسة يوم الأحد؟</div><h1>الأمطار تتزامن مع <b data-at="2.1" data-fx="fade">الاختبارات النهائية</b></h1><div class="sub" data-at="3.7" data-fx="up">يوم الأحد 3 يناير</div><div class="src">المصدر: المركز الوطني للأرصاد</div>`},
+{c:'var(--teal)',panel:rainLayer(`<rect class="flash" width="960" height="560" fill="#fff" opacity="0"/><g data-at="2.9" data-fx="pop" data-o="480px 300px"><path d="M520 150l-130 190h80l-40 150l150-210h-84z" fill="#FFD24A" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></g>`),
+ card:`<div class="tag">توقعات الأرصاد</div><h1>أمطار <b>رعدية</b><br><span data-at="3.8" data-fx="up" style="display:inline-block">متوسطة إلى غزيرة</span></h1><div class="sub" data-at="5.8" data-fx="up">من السبت إلى الاثنين</div><div class="src">المصدر: المركز الوطني للأرصاد</div>`},
+{c:'var(--org)',panel:rainLayer(pin(720,330,'#D4145A',1.06)+pin(480,300,'#12A5C6',3.5)+pin(240,340,'#F28C1E',4.99)),
+ card:`<div class="tag">على أجزاء من</div>
+ <div class="li" data-at="1.06" data-fx="right" data-hl="1.06,3.45"><div class="hl"></div><em style="background:var(--mag)">1</em><span>مكة المكرمة والمدينة المنورة</span></div>
+ <div class="li" data-at="3.5" data-fx="right" data-hl="3.5,4.95"><div class="hl"></div><em style="background:var(--teal)">2</em><span>القصيم وحائل</span></div>
+ <div class="li" data-at="4.99" data-fx="right" data-hl="4.99,9"><div class="hl"></div><em style="background:var(--org)">3</em><span>الرياض والشرقية</span></div>
+ <div class="src" style="margin-top:14px">المصدر: المركز الوطني للأرصاد</div>`},
+{c:'var(--mag)',panel:`<svg viewBox="0 0 960 560"><rect width="960" height="560" fill="#12A5C6"/><g fill="#fff" opacity=".13"><circle cx="120" cy="110" r="90"/><circle cx="860" cy="470" r="130"/><circle cx="820" cy="90" r="40"/></g>
+ <g data-at=".3" data-fx="pop" data-o="480px 300px"><rect x="300" y="100" width="360" height="390" rx="44" fill="#fff"/><path d="M300 144a44 44 0 0 1 44-44h272a44 44 0 0 1 44 44v66H300z" fill="#D4145A"/><rect x="372" y="66" width="28" height="78" rx="14" fill="#2B2B2E"/><rect x="560" y="66" width="28" height="78" rx="14" fill="#2B2B2E"/><text x="480" y="186" text-anchor="middle" font-family="BB" font-weight="800" font-size="62" fill="#fff">يناير</text><text x="480" y="380" text-anchor="middle" font-family="BB" font-weight="800" font-size="190" fill="#2B2B2E">3</text><text x="480" y="458" text-anchor="middle" font-family="BB" font-weight="800" font-size="60" fill="#8A1A82">الأحد</text></g>
+ <g data-at="1.5" data-fx="pop" data-o="770px 140px"><circle cx="770" cy="140" r="62" fill="#FFD24A" stroke="#fff" stroke-width="8"/><text x="770" y="158" text-anchor="middle" font-family="BB" font-weight="800" font-size="46" fill="#2B2B2E">أول يوم</text></g></svg>`,
+ card:`<div class="tag">أول أيام الاختبارات في</div><h1><span data-at="3.1" data-fx="up" style="display:inline-block">مكة <b>و</b>المدينة</span><br><span data-at="4.2" data-fx="up" style="display:inline-block">وجدة <b>و</b>الطائف</span></h1><div class="sub">الأحد 3 يناير</div><div class="src">مواعيد الاختبارات النهائية 1448</div>`},
+{c:'var(--pur)',panel:rainLayer(`<g data-at=".3" data-fx="pop" data-o="480px 300px"><circle cx="480" cy="300" r="150" fill="#FFD24A" stroke="#fff" stroke-width="12"/><text x="480" y="385" text-anchor="middle" font-family="BB" font-weight="800" font-size="250" fill="#8A1A82">؟</text></g>`),
+ card:`<div class="tag">سؤال الساعة</div><h1>هل يتم <b style="color:var(--mag)">تعليق</b> الدراسة؟</h1><div class="sub" data-at="2.7" data-fx="up">لم يُعلن قرار في هذه المدن</div><div class="src">حتى مساء الجمعة 1 يناير 2027</div>`},
+{c:'var(--teal)',panel:`<svg viewBox="0 0 960 560"><rect width="960" height="560" fill="#F9DFA8"/><rect y="400" width="960" height="160" fill="#E9B872"/>
+ <g data-at=".2" data-fx="up"><rect x="230" y="60" width="500" height="230" rx="22" fill="#8A1A82" stroke="#fff" stroke-width="12"/><g stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"><path d="M290 130h240M290 180h330M290 230h170"/></g></g>
+ <g data-at=".5" data-fx="up"><g id="desk"><rect x="60" y="360" width="230" height="30" rx="12" fill="#F28C1E"/><rect x="82" y="390" width="18" height="130" fill="#b5631a"/><rect x="250" y="390" width="18" height="130" fill="#b5631a"/><rect x="120" y="300" width="110" height="60" rx="14" fill="#12A5C6"/></g><use href="#desk" x="305"/><use href="#desk" x="610"/></g></svg>`,
+ card:`<div class="tag">ما المتوقع؟</div><div class="opts"><div class="opt" style="--k:var(--teal)" data-at="2.07" data-fx="pop"><div class="h">الأول</div><div class="t">الاختبارات حضوريًا<strong>في موعدها</strong></div></div><div class="opt" style="--k:var(--mag)" data-at="6.71" data-fx="pop"><div class="h">الثاني</div><div class="t">صدور قرار<strong>بالتعليق</strong></div></div></div><div class="src">احتمالات، ولم يُعلن قرار حتى مساء 1 يناير</div>`},
+{c:'var(--lime)',panel:`<svg viewBox="0 0 960 560"><rect width="960" height="560" fill="#8A1A82"/><g fill="#fff" opacity=".1"><circle cx="110" cy="450" r="120"/><circle cx="870" cy="90" r="100"/></g>
+ <g data-at=".3" data-fx="pop" data-o="480px 300px"><g transform="translate(300 70) rotate(-4 180 210)"><rect width="360" height="430" rx="30" fill="#fff"/><rect width="60" height="430" rx="0" x="300" fill="#B4D334"/><path d="M330 0h0a30 30 0 0 1 30 30v370a30 30 0 0 1-30 30z" fill="#B4D334"/><text x="150" y="96" text-anchor="middle" font-family="BB" font-weight="800" font-size="50" fill="#8A1A82">دليل</text><text x="150" y="152" text-anchor="middle" font-family="BB" font-weight="800" font-size="50" fill="#8A1A82">الاختبارات</text><g fill="#e3d3e6"><rect x="40" y="200" width="220" height="18" rx="9"/><rect x="40" y="244" width="220" height="18" rx="9"/><rect x="40" y="288" width="150" height="18" rx="9"/></g></g></g>
+ <g data-at="3.5" data-fx="pop" data-o="680px 400px"><circle cx="680" cy="400" r="78" fill="#FFD24A" stroke="#fff" stroke-width="10"/><path d="M646 402l24 24l46-52" stroke="#2B2B2E" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
+ card:`<div class="tag">ماذا يقول الدليل؟</div>
+ <div class="li" data-at="2.1" data-fx="right" data-hl="2.1,3.5"><div class="hl"></div><em style="background:var(--pur)">1</em><span>الصلاحية لمدير التعليم</span></div>
+ <div class="li" data-at="3.55" data-fx="right" data-hl="3.55,5.55"><div class="hl"></div><em style="background:var(--teal)">2</em><span>تحديد وقت مناسب للاختبار</span></div>
+ <div class="li" data-at="5.6" data-fx="right" data-hl="5.6,12"><div class="hl"></div><em style="background:var(--org)">3</em><span>أو موعد الاختبار البديل</span></div>
+ <div class="src" style="margin-top:14px">دليل الاختبارات 2025، الفصل الثامن، البند 7</div>`},
+{c:'var(--mag)',panel:`<svg viewBox="0 0 960 560"><rect width="960" height="560" fill="#F28C1E"/><g fill="#fff" opacity=".14"><circle cx="130" cy="120" r="110"/><circle cx="850" cy="460" r="140"/></g>
+ <g data-at=".2" data-fx="up"><rect x="350" y="50" width="260" height="470" rx="44" fill="#2B2B2E"/><rect x="368" y="86" width="224" height="390" rx="20" fill="#fff"/><rect x="440" y="62" width="80" height="12" rx="6" fill="#555"/></g>
+ <g data-at=".7" data-fx="pop" data-o="400px 170px"><rect x="388" y="116" width="150" height="62" rx="22" fill="#e3d3e6"/></g>
+ <g data-at="1.1" data-fx="pop" data-o="560px 250px"><rect x="420" y="200" width="152" height="62" rx="22" fill="#12A5C6"/></g>
+ <g data-at="1.5" data-fx="pop" data-o="400px 330px"><rect x="388" y="284" width="130" height="62" rx="22" fill="#e3d3e6"/></g>
+ <g data-at="1.7" data-fx="pop" data-o="660px 170px"><circle cx="660" cy="170" r="84" fill="#D4145A" stroke="#fff" stroke-width="12"/><path d="M628 138l64 64M692 138l-64 64" stroke="#fff" stroke-width="18" stroke-linecap="round"/></g></svg>`,
+ card:`<div class="tag">انتبه!</div><h1><b>لا تعتمد</b> على الرسائل المتداولة</h1><div class="sub" data-at="2.7" data-fx="up">انتظر إعلان إدارة التعليم</div><div class="src">القرار يُعلن من إدارة التعليم</div>`},
+{c:'var(--pur)',panel:rainLayer(`<g data-at="2.9" data-fx="pop" data-o="690px 260px"><path d="M520 150h330a36 36 0 0 1 36 36v130a36 36 0 0 1-36 36h-40l20 56l-84-56H520a36 36 0 0 1-36-36V186a36 36 0 0 1 36-36z" fill="#D4145A" stroke="#fff" stroke-width="10"/><text x="685" y="282" text-anchor="middle" font-family="BB" font-weight="800" font-size="88" fill="#fff">تعليق</text></g>
+ <g data-at="3.6" data-fx="pop" data-o="270px 340px"><path d="M110 230h330a36 36 0 0 1 36 36v130a36 36 0 0 1-36 36H250l-84 56l20-56h-76a36 36 0 0 1-36-36V266a36 36 0 0 1 36-36z" fill="#12A5C6" stroke="#fff" stroke-width="10"/><text x="275" y="362" text-anchor="middle" font-family="BB" font-weight="800" font-size="88" fill="#fff">حضور</text></g>`),
+ card:`<div class="tag">رأيك يهمنا</div><h1><b>تعليق</b> أم <b style="color:var(--teal)">حضور</b>؟</h1><div class="sub">ماذا تتوقع في مدينتك؟</div><div class="cta" data-at="5" data-fx="pop">اكتب رأيك في التعليقات</div>`},
+];
+const root=document.getElementById('scenes');
+SC.forEach((s,i)=>{const d=document.createElement('section');d.className='scene';d.style.setProperty('--c',s.c);
+ d.innerHTML=`<div class="panel">${s.panel}</div><div class="card">${s.card}</div>`;root.appendChild(d)});
+const scenes=[...document.querySelectorAll('.scene')];
+// ticker
+const items=['أمطار متوقعة من السبت إلى الاثنين','اختبارات مكة والمدينة وجدة والطائف تبدأ الأحد','إجازة منتصف العام تبدأ 8 يناير'];
+const cols=['#D4145A','#12A5C6','#F28C1E'];
+const run=document.getElementById('run');
+const one=items.map((x,i)=>`<span>${x}</span><i style="background:${cols[i]}"></i>`).join('');
+run.innerHTML=`<span class="u">${one}</span><span class="u">${one}</span><span class="u">${one}</span>`;
+// wipe
+const wipe=document.getElementById('wipe');['#12A5C6','#D4145A','#B4D334','#F28C1E','#8A1A82','#F3F3F3'].forEach(c=>{const d=document.createElement('div');d.style.background=c;wipe.appendChild(d)});
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function fx(el,p,kind){
+ if(kind==='pop'){const s=p<=0?0:back(p);el.style.opacity=cl(p*3);el.style.transform=`scale(${0.5+0.5*s})`;if(el.dataset.o){el.style.transformOrigin=el.dataset.o;el.style.transformBox='view-box'}}
+ else if(kind==='up'){el.style.opacity=eo(p);el.style.transform=`translateY(${(1-eo(p))*46}px)`}
+ else if(kind==='right'){el.style.opacity=eo(p);el.style.transform=`translateX(${(1-eo(p))*90}px)`}
+ else {el.style.opacity=0.25+0.75*eo(p)}
+}
+let unitW=0;
+window.TOTAL=TOTAL;
+window.render=function(t){
+ if(!unitW)unitW=run.querySelector('.u').getBoundingClientRect().width;
+ run.style.transform=`translateX(${-unitW+((t*120)%unitW)}px)`;
+ scenes.forEach((s,i)=>{
+  const lt=t-st[i], last=i===scenes.length-1, out=last?0:cl((t-(en[i]-0.05))/0.25);
+  const vis=lt>=0&&(last||t<en[i]+0.2);
+  s.style.visibility=vis?'visible':'hidden'; if(!vis)return;
+  const p=eo(cl(lt/0.5)); const panel=s.querySelector('.panel'),card=s.querySelector('.card');
+  panel.style.opacity=i===0?1:cl(lt/0.3)*(1-out); panel.style.transform=`scale(${0.94+0.06*p})`;
+  card.style.opacity=cl(lt/0.25)*(1-out); card.style.transform=`translateY(${(1-p)*110-out*50}px)`;
+  const tag=s.querySelector('.tag'); if(tag){const q=cl((lt-0.25)/0.4);tag.style.opacity=cl(q*3);tag.style.transform=`rotate(-2.5deg) scale(${q<=0?0:0.5+0.5*back(q)})`}
+  s.querySelectorAll('[data-at]').forEach(e=>fx(e,cl((lt-parseFloat(e.dataset.at))/0.45),e.dataset.fx));
+  s.querySelectorAll('[data-hl]').forEach(e=>{const [a,b]=e.dataset.hl.split(',').map(Number);e.querySelector('.hl').style.opacity=cl((lt-a)/0.2)*(1-cl((lt-b)/0.2))});
+  const rr=s.querySelector('.rr'); if(rr)rr.setAttribute('y',-400+((t*900)%240)-240);
+  s.querySelectorAll('.cl').forEach((c,k)=>{c.setAttribute('transform',`translate(${+c.dataset.x+Math.sin(t*0.8+k*2)*14} ${+c.dataset.y+Math.cos(t*0.6+k)*5}) scale(${c.dataset.s||1})`)});
+  const fl=s.querySelector('.flash'); if(fl){const a=lt-2.9,b=lt-3.25;fl.setAttribute('opacity',Math.max(a>=0?0.75*Math.exp(-a*9):0,b>=0?0.5*Math.exp(-b*9):0))}
+ });
+ [...wipe.children].forEach((d,k)=>{const p=cl((t-END-k*0.075)/0.38);d.style.transform=`scale(${eo(p)*46})`});
+};
+</script></body></html>
